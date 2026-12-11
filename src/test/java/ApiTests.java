@@ -20,6 +20,7 @@ public class ApiTests {
 
         Assertions.assertEquals(200, response.statusCode());
         response.prettyPrint();
+        Assertions.assertEquals("String", createdUserResponse.getUserName());
 
 
 

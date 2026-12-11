@@ -4,13 +4,13 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import models.User;
 
+import static constants.CommonConstants.BASE_URI;
 import static io.restassured.RestAssured.given;
 import static io.restassured.http.ContentType.JSON;
 
 public class UserController {
     RequestSpecification requestSpecification;
-    public static final String BASE_URI = "https://fakerestapi.azurewebsites.net/api/v1/";
-    public static final String USER_ENDPOINT = "Users";
+    private static final String USER_ENDPOINT = "Users";
 
     public UserController() {
         this.requestSpecification = given()
