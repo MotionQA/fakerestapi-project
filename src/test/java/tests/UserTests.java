@@ -29,7 +29,7 @@ public class UserTests {
     }
 
     @Test
-    @DisplayName("Баг. При создании пользователя с пустыми данными не выдает ошибку")
+    @DisplayName("Баг. Отсутствие валидации пустых null-значений при создании пользователя")
     @Issue("BUG-01")
     public void createNullUserTest(){
 
