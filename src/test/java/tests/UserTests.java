@@ -6,8 +6,7 @@ import models.UserResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import static testdata.TestData.DEFAULT_USER;
-import static testdata.TestData.INVALID_ID_TYPE_JSON;
+import static testdata.TestData.*;
 
 
 public class UserTests {
@@ -22,6 +21,19 @@ public class UserTests {
         Assertions.assertEquals(200, response.statusCode());
         response.prettyPrint();
         Assertions.assertEquals("String", createdUserResponse.getUserName());
+
+
+    }
+
+    @Test
+    public void createNullUserTest(){
+
+        Response response = userController.createUser(NULL_USER);
+        UserResponse createdUserResponse = response.as(UserResponse.class);
+
+        Assertions.assertEquals(200, response.statusCode());
+        response.prettyPrint();
+        Assertions.assertNull(createdUserResponse.getUserName());
 
 
     }

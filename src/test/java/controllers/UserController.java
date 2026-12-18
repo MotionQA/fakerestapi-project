@@ -41,13 +41,5 @@ public class UserController {
 
 
 
-    public Response updateUser(User user) {
-        return given(this.requestSpecification)
-                    .body(user)
-                .when()
-                    .post(USER_ENDPOINT + "/" + user.getId())
-                    .then()
-                    .extract()
-                    .response();
-    }
+
 }
