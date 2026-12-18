@@ -9,5 +9,12 @@ public class TestData {
             .password("String")
             .build();
 
-    public static final User INVALID_USER = User.builder().build();
+    public static final String INVALID_ID_TYPE_JSON = """
+            {
+              "id": "invalid_id",
+              "userName": "String",
+              "password": "String"
+            }
+            """;
+
 }

@@ -29,6 +29,18 @@ public class UserController {
                     .response();
     }
 
+    public Response createUser(String invalidUser) {
+        return given(this.requestSpecification)
+                .body(invalidUser)
+                .when()
+                .post(USER_ENDPOINT)
+                .then()
+                .extract()
+                .response();
+    }
+
+
+
     public Response updateUser(User user) {
         return given(this.requestSpecification)
                     .body(user)
